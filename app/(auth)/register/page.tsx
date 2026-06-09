@@ -14,7 +14,33 @@ export default function RegisterPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (
+      !formData.name ||
+      !formData.email ||
+      !formData.password
+    ) {
+      alert("Please fill all fields");
+      return;
+    }
+
     console.log("Registering user:", formData);
+
+    // Save user data
+    localStorage.setItem(
+      "registeredUser",
+      JSON.stringify(formData)
+    );
+
+    alert("Account created successfully!");
+
+    // Clear form after submit
+    setFormData({
+      name: "",
+      email: "",
+      password: "",
+      role: "student",
+    });
   };
 
   return (
@@ -24,6 +50,7 @@ export default function RegisterPage() {
           <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
             SkillBoost
           </h2>
+
           <p className="mt-2 text-sm text-slate-600">
             Create your account to start learning or teaching.
           </p>
@@ -45,7 +72,10 @@ export default function RegisterPage() {
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
                 onClick={() =>
-                  setFormData({ ...formData, role: "student" })
+                  setFormData({
+                    ...formData,
+                    role: "student",
+                  })
                 }
               >
                 🎓 Student
@@ -59,7 +89,10 @@ export default function RegisterPage() {
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
                 onClick={() =>
-                  setFormData({ ...formData, role: "tutor" })
+                  setFormData({
+                    ...formData,
+                    role: "tutor",
+                  })
                 }
               >
                 👨‍🏫 Tutor
@@ -71,6 +104,7 @@ export default function RegisterPage() {
             <label className="block text-sm font-semibold text-slate-700 mb-1.5">
               Full Name
             </label>
+
             <input
               type="text"
               required
@@ -90,6 +124,7 @@ export default function RegisterPage() {
             <label className="block text-sm font-semibold text-slate-700 mb-1.5">
               Email Address
             </label>
+
             <input
               type="email"
               required
@@ -109,6 +144,7 @@ export default function RegisterPage() {
             <label className="block text-sm font-semibold text-slate-700 mb-1.5">
               Password
             </label>
+
             <input
               type="password"
               required

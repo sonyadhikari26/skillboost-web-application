@@ -12,7 +12,18 @@ export default function LoginPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!formData.email || !formData.password) {
+      alert("Please fill all fields");
+      return;
+    }
+
     console.log("Logging in with:", formData);
+
+    // Save login info temporarily
+    localStorage.setItem("user", JSON.stringify(formData));
+
+    alert("Login successful!");
   };
 
   return (
@@ -22,6 +33,7 @@ export default function LoginPage() {
           <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
             SkillBoost
           </h2>
+
           <p className="mt-2 text-sm text-slate-600">
             Welcome back! Please sign in to your account.
           </p>
@@ -32,6 +44,7 @@ export default function LoginPage() {
             <label className="block text-sm font-semibold text-slate-700 mb-1.5">
               Email Address
             </label>
+
             <input
               type="email"
               required
@@ -51,6 +64,7 @@ export default function LoginPage() {
             <label className="block text-sm font-semibold text-slate-700 mb-1.5">
               Password
             </label>
+
             <input
               type="password"
               required
