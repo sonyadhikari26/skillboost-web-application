@@ -14,6 +14,7 @@ export const handleRegisterUser = async (data: RegisterFormData) => {
       name: data.name,
       email: data.email,
       password: data.password,
+      confirmPassword: data.confirmPassword,
       role: data.role,
     });
 

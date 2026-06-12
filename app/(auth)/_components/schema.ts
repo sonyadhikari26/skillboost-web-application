@@ -7,11 +7,17 @@ export const registerStep1Schema = z.object({
     .string()
     .min(8, "Minimum 8 characters")
     .regex(/\d/, "Must contain at least one number"),
+  confirmPassword: z.string().min(8, "Minimum 8 characters"),
 });
 
-export const registerSchema = registerStep1Schema.extend({
-  role: z.enum(["student", "tutor"]),
-});
+export const registerSchema = registerStep1Schema
+  .extend({
+    role: z.enum(["student", "tutor"]),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
 
 export type RegisterFormData = z.infer<typeof registerSchema>;
 
