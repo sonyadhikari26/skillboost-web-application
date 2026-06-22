@@ -3,12 +3,13 @@ import type { NextRequest } from "next/server";
 
 const AUTH_COOKIE = "auth_token";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const token = request.cookies.get(AUTH_COOKIE)?.value;
   const { pathname } = request.nextUrl;
 
   const isAuthPage = pathname === "/login" || pathname === "/register";
-  const isProtectedPage = pathname.startsWith("/dashboard");
+  const isProtectedPage =
+    pathname.startsWith("/dashboard") || pathname.startsWith("/profile");
 
   if (isProtectedPage && !token) {
     const loginUrl = new URL("/login", request.url);
@@ -24,5 +25,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/login", "/register"],
+  matcher: ["/dashboard/:path*", "/profile/:path*", "/profile", "/login", "/register"],
 };
