@@ -2,7 +2,7 @@
 
 import axiosInstance from "@/lib/api/axios-instance";
 import { API } from "@/lib/api/endpoints";
-import { clearAuthCookies, getTokenCookie } from "@/lib/cookies";
+import { getTokenCookie, storeUserData } from "@/lib/cookies";
 import { redirect } from "next/navigation";
 
 export interface UserProfile {
@@ -10,6 +10,7 @@ export interface UserProfile {
   email: string;
   name: string;
   role: "student" | "tutor";
+  profileImage?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -34,16 +35,49 @@ export async function fetchProfile(): Promise<UserProfile> {
   }
 
   try {
-    const response = await axiosInstance.get(API.AUTH.ME, { headers });
+    const response = await axiosInstance.get(API.AUTH.WHOAMI, { headers });
     if (response.data?.success) {
       return response.data.data;
     }
   } catch {
-    await clearAuthCookies();
     redirect("/login");
   }
 
   redirect("/login");
+}
+
+export async function updateProfileAction(formData: FormData) {
+  const headers = await authHeaders();
+  if (!headers) {
+    redirect("/login");
+  }
+
+  try {
+    const response = await axiosInstance.put(API.AUTH.UPDATE, formData, {
+      headers,
+    });
+    if (response.data?.success) {
+      await storeUserData(response.data.data);
+      return { success: true, message: response.data.message, data: response.data.data };
+    }
+    return { success: false, message: response.data?.message || "Update failed" };
+  } catch (error: unknown) {
+    const err = error as { response?: { data?: { message?: string } } };
+    return {
+      success: false,
+      message: err?.response?.data?.message || "Update failed",
+    };
+  }
+}
+
+export async function updatePasswordAction(data: {
+  password: string;
+  confirmPassword: string;
+}) {
+  const formData = new FormData();
+  formData.set("password", data.password);
+  formData.set("confirmPassword", data.confirmPassword);
+  return updateProfileAction(formData);
 }
 
 export async function fetchTutorResources(): Promise<TutorResources | null> {
