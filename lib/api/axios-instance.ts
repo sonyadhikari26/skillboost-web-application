@@ -1,13 +1,14 @@
 import axios from "axios";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
+  typeof window === "undefined"
+    ? process.env.BACKEND_API_BASE_URL ||
+      process.env.NEXT_PUBLIC_API_BASE_URL ||
+      "http://127.0.0.1:5000"
+    : process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
 const axiosInstance = axios.create({
   baseURL: BASE_URL,
-  headers: {
-    "Content-Type": "application/json",
-  },
 });
 
 export default axiosInstance;
