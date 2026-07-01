@@ -47,6 +47,14 @@ export default async function DashboardPage() {
           </Link>
 
           <div className="flex items-center gap-4">
+            {profile.role === "admin" && (
+              <Link
+                href="/admin/users"
+                className="rounded-lg bg-cyan-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-cyan-800"
+              >
+                Admin Panel
+              </Link>
+            )}
             <Link
               href="/profile"
               className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-cyan-700 shadow-sm transition hover:border-cyan-200 hover:bg-cyan-50"
