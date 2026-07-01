@@ -7,4 +7,5 @@ export const API = {
     UPDATE: "/api/v1/auth/update",
     TUTOR_RESOURCES: "/api/v1/auth/tutor-resources",
   },
+  ADMIN_USERS: "/api/v1/admin/users",
 };
