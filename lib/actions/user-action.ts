@@ -9,7 +9,7 @@ export interface UserProfile {
   _id: string;
   email: string;
   name: string;
-  role: "student" | "tutor";
+  role: "student" | "tutor" | "admin";
   profileImage?: string;
   createdAt: string;
   updatedAt: string;
