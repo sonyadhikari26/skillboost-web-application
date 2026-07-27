@@ -9,13 +9,14 @@ export default function PasswordForm() {
   const [error, setError] = useState("");
 
   const onSubmit = (formData: FormData) => {
+    const currentPassword = String(formData.get("currentPassword") || "");
     const password = String(formData.get("password") || "");
     const confirmPassword = String(formData.get("confirmPassword") || "");
     setMessage("");
     setError("");
 
     startTransition(async () => {
-      const result = await updatePasswordAction({ password, confirmPassword });
+      const result = await updatePasswordAction({ currentPassword, password, confirmPassword });
       if (result.success) {
         setMessage("Password updated successfully");
         return;
@@ -38,6 +39,17 @@ export default function PasswordForm() {
       )}
 
       <div className="grid gap-5 sm:grid-cols-2">
+        <label className="block sm:col-span-2">
+          <span className="mb-2 block text-sm font-black text-slate-800">Current Password</span>
+          <input
+            name="currentPassword"
+            type="password"
+            minLength={8}
+            className="w-full rounded-xl border border-slate-200 bg-white px-5 py-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
+            required
+          />
+        </label>
+
         <label className="block">
           <span className="mb-2 block text-sm font-black text-slate-800">New Password</span>
           <input
@@ -73,3 +85,4 @@ export default function PasswordForm() {
     </form>
   );
 }
+

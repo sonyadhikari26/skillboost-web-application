@@ -51,43 +51,43 @@ export default function ProfileForm({ user }: { user: UserProfile }) {
 
       <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-inner">
         <div className="flex flex-wrap items-center gap-5">
-        <div className="flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white text-3xl font-black text-slate-500 shadow-lg shadow-slate-300/60 ring-1 ring-slate-200">
-          {preview ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={preview} alt={user.name} className="h-full w-full object-cover" />
-          ) : (
-            user.name.charAt(0).toUpperCase()
-          )}
-        </div>
-        <div className="max-w-md">
-          <p className="text-sm font-black uppercase tracking-[0.16em] text-cyan-700">Profile Photo</p>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
-            Upload a clear image for your account profile. It will stay visible on this profile page.
-          </p>
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg border border-cyan-200 bg-white px-5 py-3 text-sm font-black text-cyan-700 shadow-sm transition hover:bg-cyan-50"
-          >
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 7.5h1.5L9.75 5.25h4.5l1.5 2.25h1.5A2.25 2.25 0 0 1 19.5 9.75v6A2.25 2.25 0 0 1 17.25 18h-10.5A2.25 2.25 0 0 1 4.5 15.75v-6A2.25 2.25 0 0 1 6.75 7.5Z" />
-              <path strokeLinecap="round" strokeLinejoin="round" d="M14.25 12.75a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
-            </svg>
-            Choose Image
-          </button>
-          <input
-            ref={fileInputRef}
-            name="profileImage"
-            type="file"
-            accept="image/*"
-            className="hidden"
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              if (file) setPreview(URL.createObjectURL(file));
-            }}
-          />
-          <p className="mt-2 text-sm font-medium text-slate-500">JPG, PNG, WEBP, or GIF up to 5 MB.</p>
-        </div>
+          <div className="flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white text-3xl font-black text-slate-500 shadow-lg shadow-slate-300/60 ring-1 ring-slate-200">
+            {preview ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={preview} alt={user.name} className="h-full w-full object-cover" />
+            ) : (
+              user.name.charAt(0).toUpperCase()
+            )}
+          </div>
+          <div className="max-w-md">
+            <p className="text-sm font-black uppercase tracking-[0.16em] text-cyan-700">Profile Photo</p>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Upload a clear image for your account profile. It will stay visible across your dashboard.
+            </p>
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-cyan-200 bg-white px-5 py-3 text-sm font-black text-cyan-700 shadow-sm transition hover:bg-cyan-50"
+            >
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 7.5h1.5L9.75 5.25h4.5l1.5 2.25h1.5A2.25 2.25 0 0 1 19.5 9.75v6A2.25 2.25 0 0 1 17.25 18h-10.5A2.25 2.25 0 0 1 4.5 15.75v-6A2.25 2.25 0 0 1 6.75 7.5Z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M14.25 12.75a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+              </svg>
+              Choose Image
+            </button>
+            <input
+              ref={fileInputRef}
+              name="profileImage"
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (file) setPreview(URL.createObjectURL(file));
+              }}
+            />
+            <p className="mt-2 text-sm font-medium text-slate-500">JPG, PNG, WEBP, or GIF up to 5 MB.</p>
+          </div>
         </div>
       </div>
 
@@ -114,17 +114,17 @@ export default function ProfileForm({ user }: { user: UserProfile }) {
         </label>
       </div>
 
-      <label className="block">
-        <span className="mb-2 block text-sm font-black text-slate-800">Role</span>
-        <select
-          name="role"
-          defaultValue={user.role}
-          className="w-full rounded-xl border border-slate-200 bg-white px-5 py-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
-        >
-          <option value="student">Student</option>
-          <option value="tutor">Tutor</option>
-        </select>
-      </label>
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <span className="text-sm font-black text-slate-800">Role</span>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <span className="rounded-full bg-cyan-100 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-cyan-800">
+            {user.role}
+          </span>
+          <p className="text-sm font-semibold text-slate-600">
+            Role changes are managed by an admin so account permissions stay controlled.
+          </p>
+        </div>
+      </div>
 
       <div className="flex flex-wrap items-center justify-end gap-4 border-t border-slate-200 pt-6">
         <button

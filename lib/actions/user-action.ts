@@ -71,13 +71,36 @@ export async function updateProfileAction(formData: FormData) {
 }
 
 export async function updatePasswordAction(data: {
+  currentPassword: string;
   password: string;
   confirmPassword: string;
 }) {
-  const formData = new FormData();
-  formData.set("password", data.password);
-  formData.set("confirmPassword", data.confirmPassword);
-  return updateProfileAction(formData);
+  const headers = await authHeaders();
+  if (!headers) {
+    redirect("/login");
+  }
+
+  try {
+    const response = await axiosInstance.post(
+      API.AUTH.CHANGE_PASSWORD,
+      {
+        currentPassword: data.currentPassword,
+        newPassword: data.password,
+        confirmPassword: data.confirmPassword,
+      },
+      { headers }
+    );
+    if (response.data?.success) {
+      return { success: true, message: response.data.message };
+    }
+    return { success: false, message: response.data?.message || "Password change failed" };
+  } catch (error: unknown) {
+    const err = error as { response?: { data?: { message?: string } } };
+    return {
+      success: false,
+      message: err?.response?.data?.message || "Password change failed",
+    };
+  }
 }
 
 export async function fetchTutorResources(): Promise<TutorResources | null> {
