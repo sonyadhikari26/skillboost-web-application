@@ -176,7 +176,10 @@ export default async function AssignmentsPage({
                     >
                       Edit
                     </Link>
-                    <ActionForm action={deleteAssignmentAction}>
+                    <ActionForm
+                      action={deleteAssignmentAction}
+                      confirmMessage={`Delete "${assignment.title}"? This cannot be undone.`}
+                    >
                       <input type="hidden" name="assignmentId" value={assignment.id} />
                       <button
                         type="submit"

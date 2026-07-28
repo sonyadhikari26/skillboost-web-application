@@ -110,7 +110,7 @@ export default async function MaterialsPage({
           <input name="title" required placeholder="Resource title" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
           <select name="type" defaultValue="document" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300">
             <option value="document">Document</option>
-            <option value="video">Video</option>
+            <option value="photo">Photo</option>
             <option value="slides">Slides</option>
             <option value="link">Link</option>
           </select>
@@ -143,7 +143,7 @@ export default async function MaterialsPage({
             <input name="title" required defaultValue={editingMaterial.title} placeholder="Resource title" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
             <select name="type" defaultValue={editingMaterial.type} className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300">
               <option value="document">Document</option>
-              <option value="video">Video</option>
+              <option value="photo">Photo</option>
               <option value="slides">Slides</option>
               <option value="link">Link</option>
             </select>
@@ -237,7 +237,10 @@ export default async function MaterialsPage({
                     >
                       Edit
                     </Link>
-                    <ActionForm action={deleteMaterialAction}>
+                    <ActionForm
+                      action={deleteMaterialAction}
+                      confirmMessage={`Delete "${material.title}"? This cannot be undone.`}
+                    >
                       <input type="hidden" name="resourceId" value={material.id} />
                       <button
                         type="submit"
