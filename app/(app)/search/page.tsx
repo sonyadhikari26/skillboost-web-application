@@ -5,7 +5,6 @@ import {
   fetchConversations,
   fetchResources,
   fetchStudentCatalog,
-  fetchStudyGroups,
 } from "@/lib/actions/student-action";
 import { fetchTutorDashboardCourses, fetchTutorDashboardMaterials } from "@/lib/actions/dashboard-action";
 import { fetchTutorAssignments } from "@/lib/actions/tutor-action";
@@ -27,11 +26,10 @@ export default async function SearchPage({
   const isTutorLike = user?.role === "tutor" || user?.role === "admin";
   const lower = q.toLowerCase();
 
-  const [groups, conversations] = q ? await Promise.all([fetchStudyGroups(), fetchConversations()]) : [[], []];
+  const conversations = q ? await fetchConversations() : [];
 
-  const groupMatches = groups.filter((item) => matchesQuery(lower, item.title, item.description));
   const conversationMatches = conversations.filter((item) =>
-    matchesQuery(lower, item.title, item.participant?.name, item.lastMessage)
+    matchesQuery(lower, item.participant?.name, item.lastMessage)
   );
 
   let courseItems: SearchSectionItem[] = [];
@@ -81,12 +79,8 @@ export default async function SearchPage({
     { title: "Assignments", items: assignmentItems },
     { title: "Resources", items: resourceItems },
     {
-      title: "Study Groups",
-      items: groupMatches.map((item) => ({ id: item.id, title: item.title, subtitle: `${item.membersCount} members`, href: `/study-groups/${item.id}` })),
-    },
-    {
       title: "Messages",
-      items: conversationMatches.map((item) => ({ id: item.id, title: item.title ?? item.participant?.name ?? "Conversation", subtitle: item.lastMessage, href: `/messages/${encodeURIComponent(item.id)}` })),
+      items: conversationMatches.map((item) => ({ id: item.id, title: item.participant?.name ?? "Conversation", subtitle: item.lastMessage, href: `/messages/${encodeURIComponent(item.id)}` })),
     },
   ];
 
