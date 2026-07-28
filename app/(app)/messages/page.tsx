@@ -17,7 +17,7 @@ export default async function MessagesPage() {
           </h1>
           <p className="mt-3 max-w-2xl text-sm text-slate-600">
             {isTutorLike
-              ? "See the latest message updates from students and course groups."
+              ? "See the latest message updates from students."
               : "See the latest message updates from your tutors and stay on top of learning activities."}
           </p>
         </div>
@@ -32,14 +32,8 @@ export default async function MessagesPage() {
       <div className="grid gap-6">
         {conversations.length > 0 ? (
           conversations.map((conversation) => {
-            const title =
-              conversation.type === "group"
-                ? conversation.title ?? "Study Group"
-                : conversation.participant?.name ?? "Conversation";
-            const subtitle =
-              conversation.type === "group"
-                ? `${conversation.membersCount ?? 0} members`
-                : conversation.participant?.role ?? "direct";
+            const title = conversation.participant?.name ?? "Conversation";
+            const subtitle = conversation.participant?.role ?? "direct";
 
             return (
               <Link
@@ -73,7 +67,7 @@ export default async function MessagesPage() {
           <div className="rounded-[2rem] border border-slate-200 bg-white p-12 text-center shadow-xl shadow-slate-200/50">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-700">No messages yet</p>
             <p className="mt-4 text-slate-600">
-              Conversations appear after you enroll in a course, join a study group, or a tutor messages you.
+              Conversations appear after you enroll in a course, or a tutor messages you.
             </p>
           </div>
         )}

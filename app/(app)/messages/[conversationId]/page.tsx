@@ -27,27 +27,14 @@ export default async function ConversationPage({
   ]);
 
   const active = conversations.find((c) => c.id === conversationId);
-  const title =
-    active?.type === "group" ? active?.title ?? "Study Group" : active?.participant?.name ?? "Conversation";
+  const title = active?.participant?.name ?? "Conversation";
 
   async function sendAction(formData: FormData) {
     "use server";
     const content = String(formData.get("content") || "").trim();
     if (!content) return;
 
-    if (conversationId.startsWith("group:")) {
-      await sendStudentMessage({
-        chatType: "group",
-        groupId: conversationId.replace("group:", ""),
-        content,
-      });
-    } else {
-      await sendStudentMessage({
-        chatType: "direct",
-        conversationId,
-        content,
-      });
-    }
+    await sendStudentMessage({ conversationId, content });
 
     revalidatePath(`/messages/${encodeURIComponent(conversationId)}`);
     revalidatePath("/messages");
@@ -69,11 +56,7 @@ export default async function ConversationPage({
             <p className="text-sm font-black uppercase tracking-[0.2em] text-slate-500">Messages</p>
             <h1 className="mt-3 truncate text-3xl font-black text-slate-950">{title}</h1>
             <p className="mt-3 text-sm text-slate-600">
-              {active?.type === "group"
-                ? `${active?.membersCount ?? 0} members`
-                : active?.participant?.online
-                  ? "Online now"
-                  : "Direct chat"}
+              {active?.participant?.online ? "Online now" : "Direct chat"}
             </p>
           </div>
 
@@ -84,14 +67,6 @@ export default async function ConversationPage({
             >
               Back
             </Link>
-            {active?.type === "group" && conversationId.startsWith("group:") ? (
-              <Link
-                href={`/study-groups/${conversationId.replace("group:", "")}`}
-                className="rounded-2xl bg-slate-950 px-4 py-2 text-sm font-black text-white transition hover:bg-slate-800"
-              >
-                Open group
-              </Link>
-            ) : null}
           </div>
         </div>
       </div>
@@ -103,7 +78,7 @@ export default async function ConversationPage({
             {conversations.length ? (
               conversations.map((c) => {
                 const isActive = c.id === conversationId;
-                const itemTitle = c.type === "group" ? c.title ?? "Group" : c.participant?.name ?? "Chat";
+                const itemTitle = c.participant?.name ?? "Chat";
                 return (
                   <Link
                     key={c.id}
