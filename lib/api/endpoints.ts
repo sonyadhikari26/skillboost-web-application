@@ -7,6 +7,8 @@ export const API = {
     UPDATE: "/api/v1/auth/update",
     CHANGE_PASSWORD: "/api/v1/auth/change-password",
     TUTOR_RESOURCES: "/api/v1/auth/tutor-resources",
+    FORGOT_PASSWORD: "/api/v1/auth/forgot-password",
+    RESET_PASSWORD: "/api/v1/auth/reset-password",
   },
   DASHBOARD: {
     SUMMARY: "/api/v1/dashboard/summary",
@@ -26,7 +28,6 @@ export const API = {
     MY_LEARNING: "/api/v1/student/my-learning",
     RESOURCES: "/api/v1/student/resources",
     ASSIGNMENTS: "/api/v1/student/assignments",
-    STUDY_GROUPS: "/api/v1/student/study-groups",
     NOTIFICATIONS: "/api/v1/student/notifications",
     CERTIFICATES: "/api/v1/student/certificates",
     ACTIVITY: "/api/v1/student/activity",

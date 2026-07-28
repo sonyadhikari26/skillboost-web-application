@@ -2,6 +2,10 @@
 
 import { cookies } from "next/headers";
 
+// Matches the JWT's own "7d" expiresIn (see loginUser in the backend's user.service.ts) -
+// without this the cookie was session-only and got wiped on every browser restart even though the token was still valid.
+const AUTH_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
+
 export async function setTokenCookie(token: string) {
   const cookieStore = await cookies();
   cookieStore.set({
@@ -9,7 +13,9 @@ export async function setTokenCookie(token: string) {
     value: token,
     httpOnly: true,
     sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     path: "/",
+    maxAge: AUTH_COOKIE_MAX_AGE_SECONDS,
   });
 }
 
@@ -25,7 +31,9 @@ export async function storeUserData(userData: Record<string, unknown>) {
     value: JSON.stringify(userData),
     httpOnly: true,
     sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     path: "/",
+    maxAge: AUTH_COOKIE_MAX_AGE_SECONDS,
   });
 }
 
