@@ -64,10 +64,12 @@ export default async function LessonPage({
         <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/50">
           <p className="text-sm font-black uppercase tracking-[0.2em] text-slate-500">Lesson content</p>
           <div className="mt-4 space-y-4 text-sm leading-7 text-slate-700">
-            {lesson.videoUrl ? (
-              <a href={lesson.videoUrl} target="_blank" rel="noreferrer" className="text-cyan-700 hover:text-cyan-600">
-                Open lesson video
-              </a>
+            {lesson.imageUrl ? (
+              <img
+                src={lesson.imageUrl}
+                alt={lesson.title}
+                className="h-64 w-full rounded-3xl object-cover"
+              />
             ) : null}
             <div className="whitespace-pre-wrap rounded-3xl bg-slate-50 p-5 text-slate-700">
               {lesson.content || "Lesson content will appear here once added by the tutor."}

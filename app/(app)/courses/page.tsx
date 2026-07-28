@@ -44,9 +44,11 @@ export default async function CoursesPage({
 
   async function createCourseAction(formData: FormData) {
     "use server";
-    await createTutorCourse(formData);
+    const result = await createTutorCourse(formData);
+    if (!result.success) return result;
     revalidatePath("/courses");
     revalidatePath("/dashboard");
+    return result;
   }
 
   async function updateCourseAction(formData: FormData) {
@@ -116,36 +118,39 @@ export default async function CoursesPage({
 
       {isTutorLike ? (
         <>
-          <form action={createCourseAction} className="grid gap-4 rounded-3xl bg-white p-6 shadow-xl shadow-slate-200/50 lg:grid-cols-2">
-            <div className="lg:col-span-2">
-              <p className="text-sm font-black uppercase tracking-[0.2em] text-cyan-700">New course</p>
-              <h2 className="mt-2 text-xl font-black text-slate-950">Publish content for student dashboards</h2>
+          <ActionForm action={createCourseAction} className="rounded-3xl bg-white p-6 shadow-xl shadow-slate-200/50">
+            <div className="grid gap-4 lg:grid-cols-2">
+              <div className="lg:col-span-2">
+                <p className="text-sm font-black uppercase tracking-[0.2em] text-cyan-700">New course</p>
+                <h2 className="mt-2 text-xl font-black text-slate-950">Publish content for student dashboards</h2>
+              </div>
+              <input name="title" required placeholder="Course title" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
+              <input name="tag" placeholder="Tag, e.g. AI, Design" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
+              <input name="category" placeholder="Category" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
+              <select name="difficulty" defaultValue="beginner" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+              <input name="durationHours" type="number" min="1" defaultValue="1" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
+              <input name="lessonTitle" placeholder="First lesson title" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
+              <input name="lessonImageUrl" placeholder="First lesson photo URL (optional)" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
+              <label className="flex min-h-28 cursor-pointer flex-col justify-center rounded-2xl border border-dashed border-cyan-300 bg-cyan-50 px-4 py-3 text-sm font-black text-cyan-800 transition hover:bg-cyan-100 lg:col-span-2">
+                <span>Upload Course Image</span>
+                <span className="mt-1 text-xs font-semibold text-cyan-700">Choose JPG, PNG, WebP, or GIF for the course card.</span>
+                <input name="courseImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="mt-3 text-sm font-semibold text-slate-700 file:mr-4 file:rounded-xl file:border-0 file:bg-slate-950 file:px-4 file:py-2 file:text-sm file:font-black file:text-white" />
+              </label>
+              <textarea name="description" required placeholder="Course description" className="min-h-28 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none focus:border-cyan-300 lg:col-span-2" />
+              <textarea name="lessonContent" placeholder="First lesson content" className="min-h-28 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none focus:border-cyan-300 lg:col-span-2" />
+              <label className="flex items-center gap-3 text-sm font-black text-slate-700">
+                <input name="isPublished" type="checkbox" className="h-4 w-4 accent-cyan-500" />
+                Publish immediately
+              </label>
+              <button type="submit" className="rounded-2xl bg-slate-950 px-5 py-3 text-sm font-black text-white hover:bg-slate-800 lg:justify-self-end">
+                Save course
+              </button>
             </div>
-            <input name="title" required placeholder="Course title" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
-            <input name="tag" placeholder="Tag, e.g. AI, Design" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
-            <input name="category" placeholder="Category" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
-            <select name="difficulty" defaultValue="beginner" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300">
-              <option value="beginner">Beginner</option>
-              <option value="intermediate">Intermediate</option>
-              <option value="advanced">Advanced</option>
-            </select>
-            <input name="durationHours" type="number" min="1" defaultValue="1" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
-            <input name="lessonTitle" placeholder="First lesson title" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
-            <label className="flex min-h-28 cursor-pointer flex-col justify-center rounded-2xl border border-dashed border-cyan-300 bg-cyan-50 px-4 py-3 text-sm font-black text-cyan-800 transition hover:bg-cyan-100 lg:col-span-2">
-              <span>Upload Course Image</span>
-              <span className="mt-1 text-xs font-semibold text-cyan-700">Choose JPG, PNG, WebP, or GIF for the course card.</span>
-              <input name="courseImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="mt-3 text-sm font-semibold text-slate-700 file:mr-4 file:rounded-xl file:border-0 file:bg-slate-950 file:px-4 file:py-2 file:text-sm file:font-black file:text-white" />
-            </label>
-            <textarea name="description" required placeholder="Course description" className="min-h-28 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none focus:border-cyan-300 lg:col-span-2" />
-            <textarea name="lessonContent" placeholder="First lesson content" className="min-h-28 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none focus:border-cyan-300 lg:col-span-2" />
-            <label className="flex items-center gap-3 text-sm font-black text-slate-700">
-              <input name="isPublished" type="checkbox" className="h-4 w-4 accent-cyan-500" />
-              Publish immediately
-            </label>
-            <button type="submit" className="rounded-2xl bg-slate-950 px-5 py-3 text-sm font-black text-white hover:bg-slate-800 lg:justify-self-end">
-              Save course
-            </button>
-          </form>
+          </ActionForm>
 
           {editingCourse ? (
             <ActionForm action={updateCourseAction} className="rounded-3xl bg-white p-6 shadow-xl shadow-slate-200/50">
@@ -160,6 +165,7 @@ export default async function CoursesPage({
                   </Link>
                 </div>
                 <input type="hidden" name="courseId" value={editingCourse._id} />
+                <input type="hidden" name="imageUrl" value={editingCourse.imageUrl ?? ""} />
                 <input name="title" required defaultValue={editingCourse.title} placeholder="Course title" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
                 <input name="tag" defaultValue={editingCourse.tag} placeholder="Tag, e.g. AI, Design" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
                 <input name="category" defaultValue={editingCourse.category} placeholder="Category" className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold outline-none focus:border-cyan-300" />
@@ -217,7 +223,10 @@ export default async function CoursesPage({
                   >
                     Edit
                   </Link>
-                  <ActionForm action={deleteCourseAction}>
+                  <ActionForm
+                    action={deleteCourseAction}
+                    confirmMessage={`Delete "${course.title}"? This cannot be undone.`}
+                  >
                     <input type="hidden" name="courseId" value={course.id} />
                     <button
                       type="submit"
@@ -266,6 +275,7 @@ export default async function CoursesPage({
           <option value="popularity">Popular</option>
           <option value="rating">Top rated</option>
         </select>
+        <button type="submit" className="hidden" aria-hidden="true" />
       </form> : null}
 
       {!isTutorLike ? <div className="grid gap-6 sm:grid-cols-2">
