@@ -10,7 +10,6 @@ const NAV_ITEMS: SidebarNavItem[] = [
   { href: "/my-learning", label: "My Learning", key: "my-learning", group: "main" },
   { href: "/assignments", label: "Assignments", key: "assignments", group: "main" },
   { href: "/materials", label: "Resources", key: "resources", group: "main" },
-  { href: "/study-groups", label: "Study Groups", key: "study-groups", group: "main" },
   { href: "/ai-assistant", label: "AI Assistant", key: "ai-assistant", group: "main" },
   { href: "/messages", label: "Messages", key: "messages", group: "account" },
   { href: "/notifications", label: "Notifications", key: "notifications", group: "account" },

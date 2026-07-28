@@ -47,23 +47,6 @@ export default async function DashboardPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
-      <div className="rounded-2xl bg-[#0f2747] p-7 text-white shadow-2xl shadow-slate-900/20 sm:p-8">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-200">SkillBoost Workspace</p>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-black tracking-tight">Welcome back, {displayName}</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300">
-              {isTutorLike
-                ? "Manage your courses, monitor learner progress, and run your upcoming sessions."
-                : "Track your learning progress, continue courses, and keep your study routine moving."}
-            </p>
-          </div>
-          <span className="rounded-full bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wide text-cyan-100">
-            {profile?.role ?? "student"}
-          </span>
-        </div>
-      </div>
-
       {isTutorLike ? (
         <TutorDashboardSection
           summary={dashboard.summary as TutorDashboardSummary}

@@ -44,14 +44,6 @@ function NavIcon({ itemKey }: { itemKey: string }) {
           <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 6.75h12m-12 4.5h12m-12 4.5h12M3.75 6.75h.01M3.75 11.25h.01M3.75 15.75h.01" />
         </svg>
       );
-    case "study-groups":
-      return (
-        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M18 18.72a9.09 9.09 0 0 0 3-6.72 9 9 0 1 0-18 0 9.09 9.09 0 0 0 3 6.72" />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 9.75a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm9 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18.75a3.75 3.75 0 0 1 7.5 0" />
-        </svg>
-      );
     case "ai-assistant":
       return (
         <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
