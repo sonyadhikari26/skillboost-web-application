@@ -1,6 +1,6 @@
 "use server";
 
-import { register, login } from "@/lib/api/auth";
+import { register, login, forgotPassword, resetPassword } from "@/lib/api/auth";
 import {
   LoginFormData,
   RegisterFormData,
@@ -51,4 +51,28 @@ export const handleLoginUser = async (data: LoginFormData) => {
 export const handleLogoutUser = async () => {
   await clearAuthCookies();
   redirect("/login");
+};
+
+export const handleForgotPassword = async (data: { email: string }) => {
+  try {
+    const result = await forgotPassword(data);
+    return { success: true, message: result.message };
+  } catch (error: unknown) {
+    const err = error as Error;
+    return { success: false, message: err?.message || "Could not send reset email" };
+  }
+};
+
+export const handleResetPassword = async (data: {
+  token: string;
+  password: string;
+  confirmPassword: string;
+}) => {
+  try {
+    const result = await resetPassword(data);
+    return { success: true, message: result.message };
+  } catch (error: unknown) {
+    const err = error as Error;
+    return { success: false, message: err?.message || "Could not reset password" };
+  }
 };

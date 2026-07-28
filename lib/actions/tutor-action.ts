@@ -136,7 +136,7 @@ export async function createTutorCourse(formData: FormData) {
                     title: lessonTitle,
                     description: "First lesson",
                     content: lessonContent,
-                    videoUrl: String(formData.get("videoUrl") || "") || undefined,
+                    imageUrl: String(formData.get("lessonImageUrl") || "") || undefined,
                     durationMinutes: Number(formData.get("durationMinutes") || 20),
                     isPreview: true,
                     attachments: [],

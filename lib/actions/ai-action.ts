@@ -40,7 +40,7 @@ export async function sendAiStudyMessage(messages: AiChatMessage[]) {
     const err = error as { response?: { data?: { message?: string } } };
     return {
       success: false,
-      message: err.response?.data?.message || "AI assistant is unavailable. Check backend and OPENAI_API_KEY.",
+      message: err.response?.data?.message || "AI assistant is unavailable. Check backend and GEMINI_API_KEY.",
     };
   }
 }

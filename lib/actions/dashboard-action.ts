@@ -48,13 +48,6 @@ export interface StudentDashboardSummary {
     type: string;
     url?: string;
   }>;
-  studyGroups: Array<{
-    id: string;
-    title: string;
-    subtitle: string;
-    membersCount: number;
-    nextMeeting: string;
-  }>;
   messages: Array<{
     id: string;
     name: string;
@@ -267,7 +260,6 @@ export async function fetchDashboardSummary(): Promise<DashboardSummaryResponse>
         notifications: [],
         assignments: [],
         materials: [],
-        studyGroups: [],
         messages: [],
         profile: {
           name: "Student",
@@ -295,7 +287,6 @@ export async function fetchDashboardSummary(): Promise<DashboardSummaryResponse>
       notifications: [],
       assignments: [],
       materials: [],
-      studyGroups: [],
       messages: [],
       profile: {
         name: "Student",

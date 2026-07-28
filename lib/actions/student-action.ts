@@ -37,16 +37,6 @@ export type MyLearningResponse = {
   history: Array<{ id: string; type: string; description: string; createdAt: string }>;
 };
 
-export type StudentStudyGroup = {
-  id: string;
-  title: string;
-  description: string;
-  membersCount: number;
-  joined: boolean;
-  postsCount: number;
-  latestActivityAt: string;
-};
-
 export type StudentNotification = {
   id: string;
   type: string;
@@ -172,7 +162,7 @@ export type StudentLessonDetails = {
     title: string;
     description: string;
     content: string;
-    videoUrl: string;
+    imageUrl: string;
     durationMinutes: number;
     isPreview: boolean;
     attachments: Array<{ title: string; url: string; type: string }>;
@@ -183,10 +173,7 @@ export type StudentLessonDetails = {
 
 export type StudentConversation = {
   id: string;
-  type: "direct" | "group";
   participant?: { id: string; name: string; profileImage?: string; role?: string; online?: boolean };
-  title?: string;
-  membersCount?: number;
   lastMessage: string;
   lastMessageAt: string;
   unreadCount: number;
@@ -199,29 +186,6 @@ export type StudentMessage = {
   createdAt: string;
   seen: boolean;
   sender: { id: string; name: string; profileImage?: string; role?: string };
-};
-
-export type StudentStudyGroupDetails = {
-  id: string;
-  title: string;
-  description: string;
-  joined: boolean;
-  membersCount: number;
-  posts: Array<{
-    id: string;
-    content: string;
-    likesCount: number;
-    liked: boolean;
-    author: { id: string; name: string; profileImage?: string };
-    comments: Array<{
-      id: string;
-      content: string;
-      author: { id: string; name: string; profileImage?: string };
-      createdAt: string;
-    }>;
-    resources: Array<{ title: string; url: string }>;
-    createdAt: string;
-  }>;
 };
 
 export type StudentAssignmentListItem = {
@@ -303,90 +267,6 @@ export async function fetchStudentCourseDetails(courseId: string): Promise<Stude
     // ignored
   }
   return null;
-}
-
-export async function fetchStudyGroups(): Promise<StudentStudyGroup[]> {
-  const headers = await authHeaders();
-  try {
-    const response = await axiosInstance.get(API.STUDENT.STUDY_GROUPS, { headers });
-    if (response.data?.success) {
-      return response.data.data as StudentStudyGroup[];
-    }
-  } catch {
-    // ignored
-  }
-  return [];
-}
-
-export async function fetchStudyGroupDetails(groupId: string): Promise<StudentStudyGroupDetails | null> {
-  const headers = await authHeaders();
-  try {
-    const response = await axiosInstance.get(`${API.STUDENT.STUDY_GROUPS}/${groupId}`, { headers });
-    if (response.data?.success) {
-      return response.data.data as StudentStudyGroupDetails;
-    }
-  } catch {
-    // ignored
-  }
-  return null;
-}
-
-export async function createStudyGroupPost(groupId: string, content: string) {
-  const headers = await authHeaders();
-  try {
-    const response = await axiosInstance.post(`${API.STUDENT.STUDY_GROUPS}/${groupId}/posts`, { content }, { headers });
-    if (response.data?.success) return { success: true };
-    return { success: false, message: response.data?.message || "Unable to create post" };
-  } catch (error: unknown) {
-    const err = error as { response?: { data?: { message?: string } } };
-    return { success: false, message: err?.response?.data?.message || "Unable to create post" };
-  }
-}
-
-export async function addStudyGroupComment(groupId: string, postId: string, content: string) {
-  const headers = await authHeaders();
-  try {
-    const response = await axiosInstance.post(
-      `${API.STUDENT.STUDY_GROUPS}/${groupId}/posts/${postId}/comments`,
-      { content },
-      { headers }
-    );
-    if (response.data?.success) return { success: true };
-    return { success: false, message: response.data?.message || "Unable to add comment" };
-  } catch (error: unknown) {
-    const err = error as { response?: { data?: { message?: string } } };
-    return { success: false, message: err?.response?.data?.message || "Unable to add comment" };
-  }
-}
-
-export async function toggleStudyGroupLike(groupId: string, postId: string) {
-  const headers = await authHeaders();
-  try {
-    const response = await axiosInstance.post(`${API.STUDENT.STUDY_GROUPS}/${groupId}/posts/${postId}/likes`, null, {
-      headers,
-    });
-    if (response.data?.success) return { success: true, data: response.data.data };
-    return { success: false, message: response.data?.message || "Unable to update like" };
-  } catch (error: unknown) {
-    const err = error as { response?: { data?: { message?: string } } };
-    return { success: false, message: err?.response?.data?.message || "Unable to update like" };
-  }
-}
-
-export async function shareStudyGroupResource(groupId: string, postId: string, payload: { title: string; url: string }) {
-  const headers = await authHeaders();
-  try {
-    const response = await axiosInstance.post(
-      `${API.STUDENT.STUDY_GROUPS}/${groupId}/posts/${postId}/resources`,
-      payload,
-      { headers }
-    );
-    if (response.data?.success) return { success: true };
-    return { success: false, message: response.data?.message || "Unable to share resource" };
-  } catch (error: unknown) {
-    const err = error as { response?: { data?: { message?: string } } };
-    return { success: false, message: err?.response?.data?.message || "Unable to share resource" };
-  }
 }
 
 export async function fetchNotifications(): Promise<StudentNotification[]> {
@@ -674,40 +554,10 @@ export async function submitStudentAssignment(assignmentId: string, formData: Fo
   }
 }
 
-export async function joinStudyGroup(groupId: string) {
-  const headers = await authHeaders();
-  try {
-    const response = await axiosInstance.post(`${API.STUDENT.STUDY_GROUPS}/${groupId}/join`, null, { headers });
-    if (response.data?.success) {
-      return { success: true, message: response.data.message || "Joined group" };
-    }
-    return { success: false, message: response.data?.message || "Unable to join group" };
-  } catch (error: unknown) {
-    const err = error as { response?: { data?: { message?: string } } };
-    return { success: false, message: err?.response?.data?.message || "Unable to join group" };
-  }
-}
-
-export async function leaveStudyGroup(groupId: string) {
-  const headers = await authHeaders();
-  try {
-    const response = await axiosInstance.delete(`${API.STUDENT.STUDY_GROUPS}/${groupId}/leave`, { headers });
-    if (response.data?.success) {
-      return { success: true, message: response.data.message || "Left group" };
-    }
-    return { success: false, message: response.data?.message || "Unable to leave group" };
-  } catch (error: unknown) {
-    const err = error as { response?: { data?: { message?: string } } };
-    return { success: false, message: err?.response?.data?.message || "Unable to leave group" };
-  }
-}
-
 export async function sendStudentMessage(payload: {
   content: string;
   receiverId?: string;
   conversationId?: string;
-  chatType?: "direct" | "group";
-  groupId?: string;
 }) {
   const headers = await authHeaders();
   try {
