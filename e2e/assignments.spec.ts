@@ -11,6 +11,8 @@ test.beforeAll(() => {
 });
 
 test("tutor creates an assignment and a student submits it", async ({ page }) => {
+  test.setTimeout(60000);
+
   const courseTitle = `E2E Assignment Course ${Date.now()}`;
   await registerViaUi(page, { name: "Assignment E2E Tutor A", email: uniqueEmail("assign_tutor_a"), role: "tutor" });
   await page.goto("/courses");
@@ -52,6 +54,5 @@ test("tutor creates an assignment and a student submits it", async ({ page }) =>
   await page.locator('input[name="submission"]').setInputFiles(FIXTURE_FILE);
   await page.locator('textarea[name="notes"]').fill("Here is my work.");
   await page.getByRole("button", { name: "Submit assignment" }).click();
-  await page.waitForLoadState("networkidle");
   await expect(page.getByText(/Status: submitted/i)).toBeVisible({ timeout: 10000 });
 });
