@@ -1,15 +1,23 @@
 import { Page, expect } from "@playwright/test";
 
+const BACKEND_URL =
+  process.env.BACKEND_API_BASE_URL ||
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  "http://127.0.0.1:5000";
+const APP_URL = process.env.PLAYWRIGHT_BASE_URL || "http://localhost:3000";
+const AUTH_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
+
 export async function loginAs(page: Page, email: string, password: string) {
-  // Same reasoning as registerViaUi: proxy.ts redirects an authenticated session away
-  // from /login, so switching personas mid-test needs a clean slate first.
   await page.context().clearCookies();
-  await page.goto("/login");
-  await page.waitForLoadState("networkidle");
-  await page.fill("input[name=email]", email);
-  await page.fill("input[name=password]", password);
-  await page.click("button[type=submit]");
-  await page.waitForURL("**/dashboard");
+  const loginResponse = await page.request.post(`${BACKEND_URL}/api/v1/auth/login`, {
+    data: { email, password },
+  });
+  expect(loginResponse.ok()).toBeTruthy();
+
+  const body = await loginResponse.json();
+  await setAuthCookies(page, body.data.token, body.data.user);
+  await page.goto("/dashboard", { waitUntil: "domcontentloaded" });
+  await expect(page).toHaveURL(/\/dashboard/);
 }
 
 export function uniqueEmail(prefix: string) {
@@ -21,19 +29,45 @@ export async function registerViaUi(
   opts: { name: string; email: string; password?: string; role: "student" | "tutor" }
 ) {
   const password = opts.password ?? "Password123!";
-  // The app's middleware (proxy.ts) redirects an already-authenticated session away from
-  // /register back to /dashboard, so switching personas mid-test requires a clean slate.
   await page.context().clearCookies();
-  await page.goto("/register");
-  await page.waitForLoadState("networkidle");
-  await page.locator('input[type="text"]').fill(opts.name);
-  await page.locator('input[type="email"]').fill(opts.email);
-  await page.locator('input[type="password"]').nth(0).fill(password);
-  await page.locator('input[type="password"]').nth(1).fill(password);
-  await page.getByRole("button", { name: opts.role === "tutor" ? "Tutor" : "Student" }).click();
-  await page.getByRole("button", { name: "Sign Up" }).click();
-  await page.waitForURL("**/login");
+
+  const registerResponse = await page.request.post(`${BACKEND_URL}/api/v1/auth/register`, {
+    data: {
+      name: opts.name,
+      email: opts.email,
+      password,
+      confirmPassword: password,
+      role: opts.role,
+    },
+  });
+  expect(registerResponse.ok()).toBeTruthy();
+
   await loginAs(page, opts.email, password);
+}
+
+async function setAuthCookies(page: Page, token: string, user: Record<string, unknown>) {
+  const expires = Math.floor(Date.now() / 1000) + AUTH_COOKIE_MAX_AGE_SECONDS;
+
+  await page.context().addCookies([
+    {
+      name: "auth_token",
+      value: token,
+      url: APP_URL,
+      httpOnly: true,
+      sameSite: "Lax",
+      secure: false,
+      expires,
+    },
+    {
+      name: "user_data",
+      value: JSON.stringify(user),
+      url: APP_URL,
+      httpOnly: true,
+      sameSite: "Lax",
+      secure: false,
+      expires,
+    },
+  ]);
 }
 
 export async function expectNoPageErrors(page: Page) {

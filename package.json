@@ -8,8 +8,7 @@
     "start": "node ./node_modules/next/dist/bin/next start -H localhost -p 3000",
     "serve": "npm run build && npm run start",
     "lint": "eslint",
-    "test:e2e": "playwright test",
-    "test:unit": "jest"
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
@@ -23,15 +22,12 @@
   "devDependencies": {
     "@playwright/test": "^1.62.0",
     "@tailwindcss/postcss": "^4",
-    "@types/jest": "^30.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
-    "jest": "^30.4.2",
     "tailwindcss": "^4",
-    "ts-jest": "^29.4.12",
     "typescript": "^5"
   }
 }

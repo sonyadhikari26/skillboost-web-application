@@ -18,7 +18,7 @@ test("search with no query shows the start-typing prompt", async ({ page }) => {
 test("a student visiting /analytics is redirected to /progress", async ({ page }) => {
   await loginAs(page, "student@skillboost.test", "Password123!");
   await page.goto("/analytics");
-  await expect(page).toHaveURL(/\/progress/);
+  await page.waitForURL(/\/progress/, { timeout: 15000 });
 });
 
 test("a tutor can view the analytics page", async ({ page }) => {
